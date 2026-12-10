@@ -1,0 +1,6 @@
+source_dir: sample_docs          # relative to TKR_DATA_DIR
+manifest: manifest.json          # only files listed here are ingested (approved sources)
+max_file_bytes: 20000000
+quality:
+  min_chars: 200
+  max_replacement_ratio: 0.01

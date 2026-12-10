@@ -1,0 +1,340 @@
+[
+  {
+    "document_id": "r500-alarm-reference",
+    "source_uri": "sample_docs/r500-alarm-reference.pdf",
+    "title": "NetEdge R500 Alarm Reference",
+    "product": "netedge_r500",
+    "version": "2.0",
+    "document_type": "reference",
+    "published_at": "2026-03-02",
+    "updated_at": "2026-05-11",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "r500-packet-loss-troubleshooting",
+    "source_uri": "sample_docs/r500-packet-loss-troubleshooting.pdf",
+    "title": "NetEdge R500 Packet Loss Troubleshooting Guide",
+    "product": "netedge_r500",
+    "version": "2.0",
+    "document_type": "troubleshooting_guide",
+    "published_at": "2026-02-10",
+    "updated_at": "2026-04-22",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "r500-bgp-configuration",
+    "source_uri": "sample_docs/r500-bgp-configuration.md",
+    "title": "NetEdge R500 BGP Configuration and Troubleshooting",
+    "product": "netedge_r500",
+    "version": "2.0",
+    "document_type": "configuration_guide",
+    "published_at": "2026-01-15",
+    "updated_at": "2026-02-01",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "r500-ospf-guide",
+    "source_uri": "sample_docs/r500-ospf-guide.html",
+    "title": "NetEdge R500 OSPF Design and Troubleshooting",
+    "product": "netedge_r500",
+    "version": "2.0",
+    "document_type": "configuration_guide",
+    "published_at": "2026-01-20",
+    "updated_at": "2026-03-05",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "r500-firmware-upgrade-v1-2",
+    "source_uri": "sample_docs/r500-firmware-upgrade-v1-2.md",
+    "title": "NetEdge R500 Firmware Upgrade Procedure (Release 1.2)",
+    "product": "netedge_r500",
+    "version": "1.2",
+    "document_type": "procedure",
+    "published_at": "2025-06-01",
+    "updated_at": "2025-06-01",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "r500-firmware-upgrade-v2-0",
+    "source_uri": "sample_docs/r500-firmware-upgrade-v2-0.md",
+    "title": "NetEdge R500 Firmware Upgrade Procedure (Release 2.0)",
+    "product": "netedge_r500",
+    "version": "2.0",
+    "document_type": "procedure",
+    "published_at": "2026-02-15",
+    "updated_at": "2026-02-15",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "s300-vlan-configuration",
+    "source_uri": "sample_docs/s300-vlan-configuration.html",
+    "title": "SwitchCore S300 VLAN Configuration Guide",
+    "product": "switchcore_s300",
+    "version": "3.1",
+    "document_type": "configuration_guide",
+    "published_at": "2026-01-08",
+    "updated_at": "2026-03-19",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "s300-spanning-tree",
+    "source_uri": "sample_docs/s300-spanning-tree.pdf",
+    "title": "SwitchCore S300 Spanning Tree Guide",
+    "product": "switchcore_s300",
+    "version": "3.1",
+    "document_type": "configuration_guide",
+    "published_at": "2026-01-08",
+    "updated_at": "2026-01-30",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "s300-error-messages",
+    "source_uri": "sample_docs/s300-error-messages.md",
+    "title": "SwitchCore S300 System Message Guide",
+    "product": "switchcore_s300",
+    "version": "3.1",
+    "document_type": "reference",
+    "published_at": "2026-02-02",
+    "updated_at": "2026-04-01",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "w20-wireless-troubleshooting",
+    "source_uri": "sample_docs/w20-wireless-troubleshooting.html",
+    "title": "AirLink W20 Wireless Client Troubleshooting",
+    "product": "airlink_w20",
+    "version": "1.4",
+    "document_type": "troubleshooting_guide",
+    "published_at": "2026-03-12",
+    "updated_at": "2026-06-03",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "w20-rf-planning",
+    "source_uri": "sample_docs/w20-rf-planning.pdf",
+    "title": "AirLink W20 RF Planning Guide",
+    "product": "airlink_w20",
+    "version": "1.4",
+    "document_type": "design_guide",
+    "published_at": "2026-03-12",
+    "updated_at": "2026-03-12",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "dns-dhcp-troubleshooting",
+    "source_uri": "sample_docs/dns-dhcp-troubleshooting.md",
+    "title": "DNS and DHCP Troubleshooting Handbook",
+    "product": "general",
+    "version": "1.0",
+    "document_type": "troubleshooting_guide",
+    "published_at": "2025-11-04",
+    "updated_at": "2026-01-12",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "network-latency-jitter",
+    "source_uri": "sample_docs/network-latency-jitter.html",
+    "title": "Latency and Jitter Troubleshooting",
+    "product": "general",
+    "version": "1.0",
+    "document_type": "troubleshooting_guide",
+    "published_at": "2025-10-20",
+    "updated_at": "2026-02-27",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "r500-ipsec-vpn-troubleshooting",
+    "source_uri": "sample_docs/r500-ipsec-vpn-troubleshooting.pdf",
+    "title": "NetEdge R500 IPsec VPN Troubleshooting",
+    "product": "netedge_r500",
+    "version": "2.0",
+    "document_type": "troubleshooting_guide",
+    "published_at": "2026-04-01",
+    "updated_at": "2026-05-20",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "snmp-monitoring-guide",
+    "source_uri": "sample_docs/snmp-monitoring-guide.md",
+    "title": "Network Monitoring with SNMP and Syslog",
+    "product": "general",
+    "version": "1.0",
+    "document_type": "operations_guide",
+    "published_at": "2025-09-15",
+    "updated_at": "2026-01-05",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "s300-firmware-upgrade",
+    "source_uri": "sample_docs/s300-firmware-upgrade.md",
+    "title": "SwitchCore S300 Software Upgrade Guide",
+    "product": "switchcore_s300",
+    "version": "3.1",
+    "document_type": "procedure",
+    "published_at": "2026-02-20",
+    "updated_at": "2026-04-14",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "w20-firmware-upgrade",
+    "source_uri": "sample_docs/w20-firmware-upgrade.html",
+    "title": "AirLink W20 Access Point Firmware Management",
+    "product": "airlink_w20",
+    "version": "1.4",
+    "document_type": "procedure",
+    "published_at": "2026-03-12",
+    "updated_at": "2026-05-02",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "s300-interface-troubleshooting",
+    "source_uri": "sample_docs/s300-interface-troubleshooting.pdf",
+    "title": "SwitchCore S300 Port and Transceiver Troubleshooting",
+    "product": "switchcore_s300",
+    "version": "3.1",
+    "document_type": "troubleshooting_guide",
+    "published_at": "2026-01-25",
+    "updated_at": "2026-05-08",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "s300-link-aggregation",
+    "source_uri": "sample_docs/s300-link-aggregation.pdf",
+    "title": "SwitchCore S300 Link Aggregation (LACP)",
+    "product": "switchcore_s300",
+    "version": "3.1",
+    "document_type": "configuration_guide",
+    "published_at": "2026-01-08",
+    "updated_at": "2026-02-18",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "r500-qos-configuration",
+    "source_uri": "sample_docs/r500-qos-configuration.md",
+    "title": "NetEdge R500 QoS Configuration Guide",
+    "product": "netedge_r500",
+    "version": "2.0",
+    "document_type": "configuration_guide",
+    "published_at": "2026-02-01",
+    "updated_at": "2026-03-30",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "w20-alarm-reference",
+    "source_uri": "sample_docs/w20-alarm-reference.pdf",
+    "title": "AirLink W20 Alarm Reference",
+    "product": "airlink_w20",
+    "version": "1.4",
+    "document_type": "reference",
+    "published_at": "2026-03-12",
+    "updated_at": "2026-06-10",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "r500-nat-configuration",
+    "source_uri": "sample_docs/r500-nat-configuration.html",
+    "title": "NetEdge R500 NAT Configuration and Troubleshooting",
+    "product": "netedge_r500",
+    "version": "2.0",
+    "document_type": "configuration_guide",
+    "published_at": "2026-01-28",
+    "updated_at": "2026-04-09",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "r500-high-availability",
+    "source_uri": "sample_docs/r500-high-availability.md",
+    "title": "NetEdge R500 Gateway Redundancy with VRRP",
+    "product": "netedge_r500",
+    "version": "2.0",
+    "document_type": "configuration_guide",
+    "published_at": "2026-02-05",
+    "updated_at": "2026-02-05",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "ntp-time-synchronization",
+    "source_uri": "sample_docs/ntp-time-synchronization.md",
+    "title": "Time Synchronization with NTP",
+    "product": "general",
+    "version": "1.0",
+    "document_type": "operations_guide",
+    "published_at": "2025-08-11",
+    "updated_at": "2025-12-02",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "tcp-performance-troubleshooting",
+    "source_uri": "sample_docs/tcp-performance-troubleshooting.html",
+    "title": "TCP Throughput Troubleshooting",
+    "product": "general",
+    "version": "1.0",
+    "document_type": "troubleshooting_guide",
+    "published_at": "2025-12-01",
+    "updated_at": "2026-03-01",
+    "access_groups": [
+      "public"
+    ]
+  },
+  {
+    "document_id": "r500-access-control-lists",
+    "source_uri": "sample_docs/r500-access-control-lists.md",
+    "title": "NetEdge R500 Access Control Lists",
+    "product": "netedge_r500",
+    "version": "2.0",
+    "document_type": "configuration_guide",
+    "published_at": "2026-01-18",
+    "updated_at": "2026-03-11",
+    "access_groups": [
+      "public"
+    ]
+  }
+]

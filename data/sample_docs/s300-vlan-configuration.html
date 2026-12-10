@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>SwitchCore S300 VLAN Configuration Guide</title>
+<style>body{font-family:sans-serif;max-width:46rem;margin:2rem auto}</style>
+</head><body>
+<nav><a href="/">Docs home</a> | <a href="/search">Search</a></nav>
+<main>
+<h1>SwitchCore S300 VLAN Configuration Guide</h1>
+<h2>VLAN Basics</h2>
+<p>A VLAN is a separate layer 2 broadcast domain on a shared switch. Devices in different VLANs cannot talk to each other without a router or layer 3 interface. Create a VLAN with &#x27;vlan &lt;id&gt; name &lt;label&gt;&#x27;; IDs 1 to 4094 are valid and VLAN 1 is the default that every port starts in.</p>
+<h2>Access and Trunk Ports</h2>
+<p>An access port carries one untagged VLAN and connects end devices: &#x27;switchport mode access&#x27; and &#x27;switchport access vlan &lt;id&gt;&#x27;. A trunk port carries many VLANs between switches using 802.1Q tags: &#x27;switchport mode trunk&#x27; and &#x27;switchport trunk allowed vlan &lt;list&gt;&#x27;. Frames on the native VLAN cross a trunk untagged.</p>
+<h2>Native VLAN Mismatch</h2>
+<p>If the two ends of a trunk use different native VLANs, untagged frames leave one switch in one VLAN and arrive in a different VLAN on the other, silently merging two broadcast domains. The S300 logs %CDP-4-NATIVE_VLAN_MISMATCH when it detects this. Set &#x27;switchport trunk native vlan&#x27; to the same value on both ends, and avoid using VLAN 1 as the native VLAN.</p>
+<h2>Inter-VLAN Routing with SVIs</h2>
+<p>To route between VLANs on the S300, create a switched virtual interface with &#x27;interface vlan &lt;id&gt;&#x27;, assign it an IP address and enable &#x27;ip routing&#x27; globally. Hosts in each VLAN use the SVI address as their default gateway. An SVI stays down unless at least one active port in that VLAN is up.</p>
+<h2>VLAN Troubleshooting Checklist</h2>
+<p>When a host cannot reach others in its VLAN: confirm the port is in the expected VLAN with &#x27;show vlan brief&#x27;, confirm the VLAN exists on every switch along the path, verify the VLAN is in the trunk allowed list, check that the trunk is actually trunking with &#x27;show interface trunk&#x27;, and check that the port is not err-disabled or blocked by spanning tree.</p>
+</main>
+<footer>Sample documentation. CC0-1.0.</footer>
+</body></html>

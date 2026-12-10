@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>AirLink W20 Wireless Client Troubleshooting</title>
+<style>body{font-family:sans-serif;max-width:46rem;margin:2rem auto}</style>
+</head><body>
+<nav><a href="/">Docs home</a> | <a href="/search">Search</a></nav>
+<main>
+<h1>AirLink W20 Wireless Client Troubleshooting</h1>
+<h2>Client Cannot Associate</h2>
+<p>If a laptop or phone cannot join the network at all, check that the SSID is broadcast on the band the client supports, that the client&#x27;s security settings match the WLAN (WPA2 versus WPA3), and that the access point has not reached its client limit. The W20 event log records association rejects with a reason code.</p>
+<h2>Authentication Failures (802.1X and RADIUS)</h2>
+<p>For enterprise WLANs the access point relays EAP between client and RADIUS server. &#x27;EAP timeout&#x27; in the log usually means the RADIUS server is unreachable or the shared secret configured on the AP differs from the server. Rejections after the exchange point to wrong user credentials, an expired or untrusted server certificate on the client, or a policy rejecting the user group.</p>
+<h2>Roaming Problems</h2>
+<p>Clients decide when to roam, and many hold on to a weak access point too long. Enable 802.11k and 802.11v to give clients neighbor reports, and 802.11r fast transition to shorten reauthentication. A minimum RSSI threshold of around -75 dBm can push sticky clients off a distant AP. Voice calls dropping while walking is the classic symptom of slow roaming.</p>
+<h2>Channel Interference and Co-Channel Contention</h2>
+<p>Slow wireless with strong signal is often caused by too many access points sharing a channel. Each AP on the same channel must wait its turn, so throughput drops for everyone. Non-WiFi interferers such as microwave ovens and wireless cameras also raise the noise floor on 2.4 GHz. Check channel utilization in the W20 RF dashboard.</p>
+<h2>DHCP Failures on Wireless Clients</h2>
+<p>A client that associates and authenticates but shows a 169.254 self-assigned address did not get a DHCP lease. Check that the WLAN maps to the correct VLAN, that the VLAN is allowed on the switch trunk to the AP, and that the scope has free addresses.</p>
+</main>
+<footer>Sample documentation. CC0-1.0.</footer>
+</body></html>

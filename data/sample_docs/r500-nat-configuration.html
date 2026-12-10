@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>NetEdge R500 NAT Configuration and Troubleshooting</title>
+<style>body{font-family:sans-serif;max-width:46rem;margin:2rem auto}</style>
+</head><body>
+<nav><a href="/">Docs home</a> | <a href="/search">Search</a></nav>
+<main>
+<h1>NetEdge R500 NAT Configuration and Troubleshooting</h1>
+<h2>Source NAT and PAT</h2>
+<p>Port address translation lets many inside hosts share one public address by rewriting source ports. Configure it with &#x27;nat.source.&lt;rule&gt;.translate = interface&#x27;. Each translation uses an entry in the session table until it times out.</p>
+<h2>Port Forwarding with Static NAT</h2>
+<p>To publish an internal server, map a public address and port to the inside address with &#x27;nat.destination.&lt;rule&gt;&#x27; and allow the traffic in the firewall policy. The rule matches the public address, so test from outside the network.</p>
+<h2>Hairpin NAT</h2>
+<p>Inside users who browse to the public address of an inside server reach the router, which must send the traffic straight back into the same interface. Enable &#x27;nat.hairpin = true&#x27;, or better, use split DNS so inside clients resolve the server&#x27;s private address.</p>
+<h2>NAT Session Table Exhaustion</h2>
+<p>ERR_NAT_TABLE_FULL is logged when no translation entries are left; new connections fail while old ones keep working. Lower UDP and TCP idle timeouts, add public addresses to the pool, and find hosts opening thousands of sessions, which can indicate malware.</p>
+</main>
+<footer>Sample documentation. CC0-1.0.</footer>
+</body></html>

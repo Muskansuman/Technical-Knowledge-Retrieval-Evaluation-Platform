@@ -1,0 +1,939 @@
+{
+ "dataset_version": "golden_v1@e1027c77fc47",
+ "run_at": "2026-12-10T13:23:54+00:00",
+ "split": "test",
+ "vs_hybrid": {
+  "structure": {
+   "semantic": {
+    "ndcg@5": {
+     "n": 77,
+     "mean_delta": -0.0004,
+     "ci95": [
+      -0.0211,
+      0.0226
+     ],
+     "wins": 5,
+     "losses": 5,
+     "ties": 67,
+     "significant": false
+    },
+    "mrr@10": {
+     "n": 77,
+     "mean_delta": -0.002,
+     "ci95": [
+      -0.028,
+      0.0261
+     ],
+     "wins": 1,
+     "losses": 3,
+     "ties": 73,
+     "significant": false
+    },
+    "recall@5": {
+     "n": 77,
+     "mean_delta": 0.0022,
+     "ci95": [
+      -0.013,
+      0.0195
+     ],
+     "wins": 1,
+     "losses": 1,
+     "ties": 75,
+     "significant": false
+    }
+   },
+   "keyword": {
+    "ndcg@5": {
+     "n": 77,
+     "mean_delta": -0.0038,
+     "ci95": [
+      -0.0242,
+      0.0149
+     ],
+     "wins": 6,
+     "losses": 8,
+     "ties": 63,
+     "significant": false
+    },
+    "mrr@10": {
+     "n": 77,
+     "mean_delta": -0.0056,
+     "ci95": [
+      -0.0253,
+      0.0143
+     ],
+     "wins": 2,
+     "losses": 5,
+     "ties": 70,
+     "significant": false
+    },
+    "recall@5": {
+     "n": 77,
+     "mean_delta": -0.0238,
+     "ci95": [
+      -0.0584,
+      0.0
+     ],
+     "wins": 0,
+     "losses": 3,
+     "ties": 74,
+     "significant": false
+    }
+   },
+   "hybrid+rewrite": {
+    "ndcg@5": {
+     "n": 77,
+     "mean_delta": 0.0024,
+     "ci95": [
+      -0.0007,
+      0.0079
+     ],
+     "wins": 1,
+     "losses": 1,
+     "ties": 75,
+     "significant": false
+    },
+    "mrr@10": {
+     "n": 77,
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "wins": 0,
+     "losses": 0,
+     "ties": 77,
+     "significant": false
+    },
+    "recall@5": {
+     "n": 77,
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "wins": 0,
+     "losses": 0,
+     "ties": 77,
+     "significant": false
+    }
+   },
+   "hybrid+rerank": {
+    "ndcg@5": {
+     "n": 77,
+     "mean_delta": -0.0092,
+     "ci95": [
+      -0.0349,
+      0.0171
+     ],
+     "wins": 2,
+     "losses": 8,
+     "ties": 67,
+     "significant": false
+    },
+    "mrr@10": {
+     "n": 77,
+     "mean_delta": -0.0155,
+     "ci95": [
+      -0.0476,
+      0.0152
+     ],
+     "wins": 1,
+     "losses": 5,
+     "ties": 71,
+     "significant": false
+    },
+    "recall@5": {
+     "n": 77,
+     "mean_delta": -0.0043,
+     "ci95": [
+      -0.0238,
+      0.0152
+     ],
+     "wins": 1,
+     "losses": 2,
+     "ties": 74,
+     "significant": false
+    }
+   },
+   "hybrid+rewrite+rerank": {
+    "ndcg@5": {
+     "n": 77,
+     "mean_delta": -0.0031,
+     "ci95": [
+      -0.0286,
+      0.0233
+     ],
+     "wins": 3,
+     "losses": 7,
+     "ties": 67,
+     "significant": false
+    },
+    "mrr@10": {
+     "n": 77,
+     "mean_delta": -0.009,
+     "ci95": [
+      -0.0385,
+      0.0195
+     ],
+     "wins": 1,
+     "losses": 4,
+     "ties": 72,
+     "significant": false
+    },
+    "recall@5": {
+     "n": 77,
+     "mean_delta": -0.0043,
+     "ci95": [
+      -0.0238,
+      0.0152
+     ],
+     "wins": 1,
+     "losses": 2,
+     "ties": 74,
+     "significant": false
+    }
+   }
+  },
+  "fixed": {
+   "semantic": {
+    "ndcg@5": {
+     "n": 77,
+     "mean_delta": -0.0042,
+     "ci95": [
+      -0.0172,
+      0.0064
+     ],
+     "wins": 4,
+     "losses": 3,
+     "ties": 70,
+     "significant": false
+    },
+    "mrr@10": {
+     "n": 77,
+     "mean_delta": -0.0036,
+     "ci95": [
+      -0.019,
+      0.0069
+     ],
+     "wins": 3,
+     "losses": 2,
+     "ties": 72,
+     "significant": false
+    },
+    "recall@5": {
+     "n": 77,
+     "mean_delta": 0.0022,
+     "ci95": [
+      -0.0216,
+      0.026
+     ],
+     "wins": 2,
+     "losses": 2,
+     "ties": 73,
+     "significant": false
+    }
+   },
+   "keyword": {
+    "ndcg@5": {
+     "n": 77,
+     "mean_delta": -0.0139,
+     "ci95": [
+      -0.0415,
+      0.0096
+     ],
+     "wins": 5,
+     "losses": 5,
+     "ties": 67,
+     "significant": false
+    },
+    "mrr@10": {
+     "n": 77,
+     "mean_delta": -0.0139,
+     "ci95": [
+      -0.0461,
+      0.0123
+     ],
+     "wins": 2,
+     "losses": 5,
+     "ties": 70,
+     "significant": false
+    },
+    "recall@5": {
+     "n": 77,
+     "mean_delta": -0.0022,
+     "ci95": [
+      -0.0238,
+      0.0173
+     ],
+     "wins": 2,
+     "losses": 2,
+     "ties": 73,
+     "significant": false
+    }
+   },
+   "hybrid+rewrite": {
+    "ndcg@5": {
+     "n": 77,
+     "mean_delta": 0.0042,
+     "ci95": [
+      0.0,
+      0.0125
+     ],
+     "wins": 1,
+     "losses": 0,
+     "ties": 76,
+     "significant": false
+    },
+    "mrr@10": {
+     "n": 77,
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "wins": 0,
+     "losses": 0,
+     "ties": 77,
+     "significant": false
+    },
+    "recall@5": {
+     "n": 77,
+     "mean_delta": 0.0065,
+     "ci95": [
+      0.0,
+      0.0195
+     ],
+     "wins": 1,
+     "losses": 0,
+     "ties": 76,
+     "significant": false
+    }
+   },
+   "hybrid+rerank": {
+    "ndcg@5": {
+     "n": 77,
+     "mean_delta": -0.0049,
+     "ci95": [
+      -0.0188,
+      0.0066
+     ],
+     "wins": 4,
+     "losses": 5,
+     "ties": 68,
+     "significant": false
+    },
+    "mrr@10": {
+     "n": 77,
+     "mean_delta": -0.0036,
+     "ci95": [
+      -0.0192,
+      0.0071
+     ],
+     "wins": 3,
+     "losses": 3,
+     "ties": 71,
+     "significant": false
+    },
+    "recall@5": {
+     "n": 77,
+     "mean_delta": -0.0,
+     "ci95": [
+      -0.0303,
+      0.0325
+     ],
+     "wins": 4,
+     "losses": 4,
+     "ties": 69,
+     "significant": false
+    }
+   },
+   "hybrid+rewrite+rerank": {
+    "ndcg@5": {
+     "n": 77,
+     "mean_delta": -0.0049,
+     "ci95": [
+      -0.0188,
+      0.0066
+     ],
+     "wins": 4,
+     "losses": 5,
+     "ties": 68,
+     "significant": false
+    },
+    "mrr@10": {
+     "n": 77,
+     "mean_delta": -0.0036,
+     "ci95": [
+      -0.0192,
+      0.0071
+     ],
+     "wins": 3,
+     "losses": 3,
+     "ties": 71,
+     "significant": false
+    },
+    "recall@5": {
+     "n": 77,
+     "mean_delta": -0.0,
+     "ci95": [
+      -0.0303,
+      0.0325
+     ],
+     "wins": 4,
+     "losses": 4,
+     "ties": 69,
+     "significant": false
+    }
+   }
+  }
+ },
+ "structure_vs_fixed": {
+  "semantic": {
+   "ndcg@5": {
+    "n": 77,
+    "mean_delta": 0.1344,
+    "ci95": [
+     0.0901,
+     0.1817
+    ],
+    "wins": 39,
+    "losses": 7,
+    "ties": 31,
+    "significant": true
+   },
+   "mrr@10": {
+    "n": 77,
+    "mean_delta": 0.1497,
+    "ci95": [
+     0.0991,
+     0.205
+    ],
+    "wins": 28,
+    "losses": 2,
+    "ties": 47,
+    "significant": true
+   },
+   "recall@5": {
+    "n": 77,
+    "mean_delta": 0.0584,
+    "ci95": [
+     0.0152,
+     0.1082
+    ],
+    "wins": 10,
+    "losses": 2,
+    "ties": 65,
+    "significant": true
+   }
+  },
+  "keyword": {
+   "ndcg@5": {
+    "n": 77,
+    "mean_delta": 0.1407,
+    "ci95": [
+     0.0978,
+     0.1849
+    ],
+    "wins": 43,
+    "losses": 3,
+    "ties": 31,
+    "significant": true
+   },
+   "mrr@10": {
+    "n": 77,
+    "mean_delta": 0.1564,
+    "ci95": [
+     0.1051,
+     0.2119
+    ],
+    "wins": 29,
+    "losses": 0,
+    "ties": 48,
+    "significant": true
+   },
+   "recall@5": {
+    "n": 77,
+    "mean_delta": 0.0368,
+    "ci95": [
+     -0.0065,
+     0.0823
+    ],
+    "wins": 8,
+    "losses": 3,
+    "ties": 66,
+    "significant": false
+   }
+  },
+  "hybrid": {
+   "ndcg@5": {
+    "n": 77,
+    "mean_delta": 0.1306,
+    "ci95": [
+     0.0907,
+     0.1716
+    ],
+    "wins": 43,
+    "losses": 4,
+    "ties": 30,
+    "significant": true
+   },
+   "mrr@10": {
+    "n": 77,
+    "mean_delta": 0.1481,
+    "ci95": [
+     0.1014,
+     0.1992
+    ],
+    "wins": 29,
+    "losses": 0,
+    "ties": 48,
+    "significant": true
+   },
+   "recall@5": {
+    "n": 77,
+    "mean_delta": 0.0584,
+    "ci95": [
+     0.013,
+     0.1104
+    ],
+    "wins": 10,
+    "losses": 2,
+    "ties": 65,
+    "significant": true
+   }
+  },
+  "hybrid+rewrite": {
+   "ndcg@5": {
+    "n": 77,
+    "mean_delta": 0.1288,
+    "ci95": [
+     0.0898,
+     0.1693
+    ],
+    "wins": 43,
+    "losses": 4,
+    "ties": 30,
+    "significant": true
+   },
+   "mrr@10": {
+    "n": 77,
+    "mean_delta": 0.1481,
+    "ci95": [
+     0.1014,
+     0.1992
+    ],
+    "wins": 29,
+    "losses": 0,
+    "ties": 48,
+    "significant": true
+   },
+   "recall@5": {
+    "n": 77,
+    "mean_delta": 0.0519,
+    "ci95": [
+     0.0087,
+     0.1017
+    ],
+    "wins": 9,
+    "losses": 2,
+    "ties": 66,
+    "significant": true
+   }
+  },
+  "hybrid+rerank": {
+   "ndcg@5": {
+    "n": 77,
+    "mean_delta": 0.1263,
+    "ci95": [
+     0.0821,
+     0.1754
+    ],
+    "wins": 40,
+    "losses": 6,
+    "ties": 31,
+    "significant": true
+   },
+   "mrr@10": {
+    "n": 77,
+    "mean_delta": 0.1363,
+    "ci95": [
+     0.08,
+     0.1958
+    ],
+    "wins": 27,
+    "losses": 4,
+    "ties": 46,
+    "significant": true
+   },
+   "recall@5": {
+    "n": 77,
+    "mean_delta": 0.0541,
+    "ci95": [
+     0.013,
+     0.1017
+    ],
+    "wins": 9,
+    "losses": 2,
+    "ties": 66,
+    "significant": true
+   }
+  },
+  "hybrid+rewrite+rerank": {
+   "ndcg@5": {
+    "n": 77,
+    "mean_delta": 0.1324,
+    "ci95": [
+     0.0875,
+     0.1827
+    ],
+    "wins": 41,
+    "losses": 5,
+    "ties": 31,
+    "significant": true
+   },
+   "mrr@10": {
+    "n": 77,
+    "mean_delta": 0.1428,
+    "ci95": [
+     0.0884,
+     0.2003
+    ],
+    "wins": 27,
+    "losses": 3,
+    "ties": 47,
+    "significant": true
+   },
+   "recall@5": {
+    "n": 77,
+    "mean_delta": 0.0541,
+    "ci95": [
+     0.013,
+     0.1017
+    ],
+    "wins": 9,
+    "losses": 2,
+    "ties": 66,
+    "significant": true
+   }
+  }
+ },
+ "dev_test_gap": {
+  "structure": {
+   "semantic": {
+    "dev_ndcg@5": 0.8938,
+    "test_ndcg@5": 0.8927
+   },
+   "keyword": {
+    "dev_ndcg@5": 0.8919,
+    "test_ndcg@5": 0.8893
+   },
+   "hybrid": {
+    "dev_ndcg@5": 0.8957,
+    "test_ndcg@5": 0.8931
+   },
+   "hybrid+rewrite": {
+    "dev_ndcg@5": 0.8961,
+    "test_ndcg@5": 0.8955
+   },
+   "hybrid+rerank": {
+    "dev_ndcg@5": 0.9067,
+    "test_ndcg@5": 0.8839
+   },
+   "hybrid+rewrite+rerank": {
+    "dev_ndcg@5": 0.9072,
+    "test_ndcg@5": 0.89
+   }
+  },
+  "fixed": {
+   "semantic": {
+    "dev_ndcg@5": 0.7665,
+    "test_ndcg@5": 0.7583
+   },
+   "keyword": {
+    "dev_ndcg@5": 0.7635,
+    "test_ndcg@5": 0.7486
+   },
+   "hybrid": {
+    "dev_ndcg@5": 0.7678,
+    "test_ndcg@5": 0.7625
+   },
+   "hybrid+rewrite": {
+    "dev_ndcg@5": 0.7678,
+    "test_ndcg@5": 0.7666
+   },
+   "hybrid+rerank": {
+    "dev_ndcg@5": 0.7714,
+    "test_ndcg@5": 0.7576
+   },
+   "hybrid+rewrite+rerank": {
+    "dev_ndcg@5": 0.7714,
+    "test_ndcg@5": 0.7576
+   }
+  }
+ },
+ "unsolved_queries": [
+  {
+   "query_id": "q-133",
+   "query": "users complain the network is slow only in the afternoon",
+   "difficulty": "hard",
+   "recall@5": 0.333,
+   "mrr@10": 0.2,
+   "missed": [
+    "r500-packet-loss-troubleshooting#interface-congestion-and-output-drops",
+    "network-latency-jitter#bufferbloat"
+   ],
+   "top3": [
+    "tcp-performance-troubleshooting#zero-window-and-resets",
+    "dns-dhcp-troubleshooting#slow-dns-responses",
+    "snmp-monitoring-guide#configuring-snmpv3"
+   ]
+  },
+  {
+   "query_id": "q-037",
+   "query": "not enough flash space to install the new image",
+   "difficulty": "medium",
+   "recall@5": 0.333,
+   "mrr@10": 0.25,
+   "missed": [
+    "r500-firmware-upgrade-v2-0#prerequisites",
+    "r500-firmware-upgrade-v1-2#prerequisites"
+   ],
+   "top3": [
+    "s300-firmware-upgrade#installing-the-image",
+    "r500-firmware-upgrade-v2-0#upgrade-procedure",
+    "s300-firmware-upgrade#returning-to-the-previous-release"
+   ]
+  },
+  {
+   "query_id": "q-104",
+   "query": "set up link aggregation between two switches",
+   "difficulty": "medium",
+   "recall@5": 1.0,
+   "mrr@10": 0.25,
+   "missed": [],
+   "top3": [
+    "s300-spanning-tree#diagnosing-loops-and-broadcast-storms",
+    "r500-ospf-guide#common-adjacency-failures",
+    "s300-vlan-configuration#native-vlan-mismatch"
+   ]
+  },
+  {
+   "query_id": "q-122",
+   "query": "how many time servers should I configure",
+   "difficulty": "medium",
+   "recall@5": 1.0,
+   "mrr@10": 0.25,
+   "missed": [],
+   "top3": [
+    "r500-nat-configuration#source-nat-and-pat",
+    "dns-dhcp-troubleshooting#dhcp-relay",
+    "ntp-time-synchronization#clock-not-synchronizing"
+   ]
+  },
+  {
+   "query_id": "q-098",
+   "query": "access point running with only one radio",
+   "difficulty": "hard",
+   "recall@5": 0.5,
+   "mrr@10": 0.333,
+   "missed": [
+    "s300-interface-troubleshooting#power-over-ethernet-problems"
+   ],
+   "top3": [
+    "w20-firmware-upgrade#firmware-version-compatibility",
+    "w20-firmware-upgrade#controller-managed-upgrades",
+    "w20-alarm-reference#ap-alm-305-insufficient-poe-power"
+   ]
+  },
+  {
+   "query_id": "q-130",
+   "query": "how long is the outage during an upgrade",
+   "difficulty": "medium",
+   "recall@5": 0.5,
+   "mrr@10": 0.5,
+   "missed": [
+    "s300-firmware-upgrade#installing-the-image"
+   ],
+   "top3": [
+    "s300-firmware-upgrade#upgrade-errors",
+    "s300-firmware-upgrade#before-you-upgrade",
+    "s300-error-messages#link-3-updown"
+   ]
+  },
+  {
+   "query_id": "q-135",
+   "query": "routes keep getting withdrawn and re-advertised",
+   "difficulty": "hard",
+   "recall@5": 0.5,
+   "mrr@10": 0.5,
+   "missed": [
+    "r500-bgp-configuration#bgp-timers"
+   ],
+   "top3": [
+    "r500-bgp-configuration#graceful-restart",
+    "r500-alarm-reference#alm-2003-bgp-session-flap",
+    "tcp-performance-troubleshooting#zero-window-and-resets"
+   ]
+  },
+  {
+   "query_id": "q-091",
+   "query": "how do I upgrade the switch software",
+   "difficulty": "medium",
+   "recall@5": 1.0,
+   "mrr@10": 0.5,
+   "missed": [],
+   "top3": [
+    "s300-firmware-upgrade#upgrade-errors",
+    "s300-firmware-upgrade#before-you-upgrade",
+    "s300-firmware-upgrade#returning-to-the-previous-release"
+   ]
+  },
+  {
+   "query_id": "q-108",
+   "query": "5 GHz clients briefly disconnected and the AP changed channel by itself",
+   "difficulty": "hard",
+   "recall@5": 1.0,
+   "mrr@10": 0.5,
+   "missed": [],
+   "top3": [
+    "w20-rf-planning#2-4-ghz-versus-5-ghz",
+    "w20-alarm-reference#ap-alm-201-radar-detected",
+    "w20-rf-planning#channel-width-selection"
+   ]
+  },
+  {
+   "query_id": "q-139",
+   "query": "users log in with certificates but get rejected by the server",
+   "difficulty": "medium",
+   "recall@5": 1.0,
+   "mrr@10": 0.5,
+   "missed": [],
+   "top3": [
+    "ntp-time-synchronization#why-accurate-time-matters",
+    "w20-wireless-troubleshooting#authentication-failures-802-1x-and-radius",
+    "ntp-time-synchronization#clock-not-synchronizing"
+   ]
+  },
+  {
+   "query_id": "q-147",
+   "query": "which wifi band should laptops use",
+   "difficulty": "medium",
+   "recall@5": 1.0,
+   "mrr@10": 0.5,
+   "missed": [],
+   "top3": [
+    "w20-wireless-troubleshooting#client-cannot-associate",
+    "w20-rf-planning#2-4-ghz-versus-5-ghz",
+    "ntp-time-synchronization#configuring-ntp-sources"
+   ]
+  },
+  {
+   "query_id": "q-050",
+   "query": "whole site unreachable, every link at full utilization and switch CPU very high",
+   "difficulty": "hard",
+   "recall@5": 0.333,
+   "mrr@10": 1.0,
+   "missed": [
+    "s300-error-messages#sw-matm-4-macflap-notif",
+    "s300-spanning-tree#storm-control"
+   ],
+   "top3": [
+    "s300-spanning-tree#diagnosing-loops-and-broadcast-storms",
+    "r500-alarm-reference#alm-4002-high-cpu-utilization",
+    "w20-rf-planning#site-survey-procedure"
+   ]
+  },
+  {
+   "query_id": "q-006",
+   "query": "interface lost carrier alarm",
+   "difficulty": "medium",
+   "recall@5": 0.5,
+   "mrr@10": 1.0,
+   "missed": [
+    "s300-error-messages#link-3-updown"
+   ],
+   "top3": [
+    "r500-alarm-reference#alm-1001-link-down",
+    "w20-alarm-reference#ap-alm-410-controller-unreachable",
+    "r500-alarm-reference#alarm-severity-levels"
+   ]
+  },
+  {
+   "query_id": "q-049",
+   "query": "someone plugged a switch into an access port and the port shut down",
+   "difficulty": "hard",
+   "recall@5": 0.5,
+   "mrr@10": 1.0,
+   "missed": [
+    "s300-error-messages#pm-4-err-disable"
+   ],
+   "top3": [
+    "s300-spanning-tree#bpdu-guard-and-root-guard",
+    "s300-vlan-configuration#access-and-trunk-ports",
+    "s300-spanning-tree#diagnosing-loops-and-broadcast-storms"
+   ]
+  },
+  {
+   "query_id": "q-094",
+   "query": "access point keeps rebooting after a firmware update, light blinking amber",
+   "difficulty": "hard",
+   "recall@5": 0.5,
+   "mrr@10": 1.0,
+   "missed": [
+    "w20-alarm-reference#ap-alm-305-insufficient-poe-power"
+   ],
+   "top3": [
+    "w20-firmware-upgrade#access-point-stuck-in-a-boot-loop",
+    "w20-firmware-upgrade#controller-managed-upgrades",
+    "w20-firmware-upgrade#firmware-version-compatibility"
+   ]
+  },
+  {
+   "query_id": "q-007",
+   "query": "ALM-2003",
+   "difficulty": "easy",
+   "recall@5": 0.667,
+   "mrr@10": 1.0,
+   "missed": [
+    "r500-bgp-configuration#troubleshooting-bgp-session-states"
+   ],
+   "top3": [
+    "r500-alarm-reference#alm-2003-bgp-session-flap",
+    "r500-bgp-configuration#route-filtering-with-prefix-lists",
+    "w20-alarm-reference#ap-alm-512-rogue-access-point"
+   ]
+  },
+  {
+   "query_id": "q-010",
+   "query": "What can cause intermittent packet loss?",
+   "difficulty": "medium",
+   "recall@5": 0.667,
+   "mrr@10": 1.0,
+   "missed": [
+    "r500-packet-loss-troubleshooting#duplex-mismatch",
+    "r500-packet-loss-troubleshooting#mtu-and-fragmentation"
+   ],
+   "top3": [
+    "r500-packet-loss-troubleshooting#overview",
+    "r500-packet-loss-troubleshooting#physical-layer-checks",
+    "r500-alarm-reference#alm-1007-crc-error-threshold-exceeded"
+   ]
+  },
+  {
+   "query_id": "q-048",
+   "query": "%SPANTREE-2-BLOCK_BPDUGUARD",
+   "difficulty": "easy",
+   "recall@5": 0.667,
+   "mrr@10": 1.0,
+   "missed": [
+    "s300-error-messages#pm-4-err-disable"
+   ],
+   "top3": [
+    "s300-spanning-tree#bpdu-guard-and-root-guard",
+    "s300-spanning-tree#port-roles-and-states",
+    "r500-firmware-upgrade-v1-2#error-messages-during-upgrade"
+   ]
+  }
+ ]
+}

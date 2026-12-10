@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Latency and Jitter Troubleshooting</title>
+<style>body{font-family:sans-serif;max-width:46rem;margin:2rem auto}</style>
+</head><body>
+<nav><a href="/">Docs home</a> | <a href="/search">Search</a></nav>
+<main>
+<h1>Latency and Jitter Troubleshooting</h1>
+<h2>Latency versus Jitter</h2>
+<p>Latency is the time a packet takes to cross the network; jitter is the variation in that time from packet to packet. Interactive voice and video tolerate a steady delay better than an unpredictable one. As a guide, keep one-way latency under 150 ms and jitter under 30 ms for voice calls.</p>
+<h2>Measuring with Ping and Traceroute</h2>
+<p>Ping measures round trip time and loss to a single destination; run it for several minutes to see variation. Traceroute shows the hops along the path and where delay is added. A high value at one intermediate hop that does not carry on to later hops is usually just that router deprioritising ICMP and is not a real problem.</p>
+<h2>Bufferbloat</h2>
+<p>Oversized buffers on a congested link let queues grow very long, so latency rises dramatically when the link is busy, for example during a large upload. Users notice calls breaking up whenever someone transfers files. Active queue management such as fq_codel or shaping slightly below the line rate keeps queues short.</p>
+<h2>QoS for Voice Traffic</h2>
+<p>Mark voice media with DSCP EF (46) and signalling with CS3 (24), and trust those markings at the network edge. Place EF traffic in a strict priority queue limited to about a third of the link so it cannot starve other classes. QoS only helps where there is congestion; it cannot fix loss on an overloaded WAN link that is outside your control.</p>
+<h2>Asymmetric Routing</h2>
+<p>When traffic leaves by one path and returns by another, stateful firewalls may drop the return packets and latency measurements become confusing. Compare traceroutes taken from both ends. Asymmetry is normal on the internet but should be deliberate inside your own network.</p>
+</main>
+<footer>Sample documentation. CC0-1.0.</footer>
+</body></html>

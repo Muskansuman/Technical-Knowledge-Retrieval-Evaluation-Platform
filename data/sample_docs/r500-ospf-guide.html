@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>NetEdge R500 OSPF Design and Troubleshooting</title>
+<style>body{font-family:sans-serif;max-width:46rem;margin:2rem auto}</style>
+</head><body>
+<nav><a href="/">Docs home</a> | <a href="/search">Search</a></nav>
+<main>
+<h1>NetEdge R500 OSPF Design and Troubleshooting</h1>
+<h2>Area Design</h2>
+<p>OSPF divides a network into areas connected to a backbone, area 0. Every non-backbone area must touch area 0 directly or through a virtual link. Keeping areas small limits how far a topology change floods and reduces the shortest path first calculation load. Use stub or totally stubby areas at the edge to keep external routes out of small branch routers.</p>
+<h2>Neighbor Adjacency States</h2>
+<p>Two routers move through Down, Init, 2-Way, ExStart, Exchange, Loading and Full. On broadcast segments only the designated router and backup designated router become Full with every other router; the rest remain in 2-Way with each other, which is normal. Use &#x27;show ospf neighbor&#x27; to see the state of each adjacency and the dead timer countdown.</p>
+<h2>Common Adjacency Failures</h2>
+<p>If neighbors never appear, the hello and dead intervals, area ID, subnet mask, authentication type or key, or stub flag differ between the two interfaces; all of these must match. A neighbor stuck in ExStart or Exchange almost always means an interface MTU mismatch, because database description packets larger than the peer&#x27;s MTU are discarded. Set the same MTU on both ends rather than disabling the MTU check.</p>
+<h2>LSA Types</h2>
+<p>Router LSAs (type 1) and network LSAs (type 2) describe topology inside an area. Summary LSAs (type 3) carry inter-area prefixes created by area border routers. Type 4 identifies an autonomous system boundary router, and type 5 carries external routes redistributed into OSPF. Type 7 is used for external routes inside a not-so-stubby area and is translated to type 5 at the border.</p>
+<h2>Route Summarization</h2>
+<p>Summarize at area border routers with &#x27;ospf.area.&lt;id&gt;.range&#x27; so that a single prefix represents many internal subnets. Summarization shrinks routing tables and hides flapping links inside the area from the rest of the network. Make sure the summary does not cover addresses that live in another area, otherwise traffic may be blackholed.</p>
+</main>
+<footer>Sample documentation. CC0-1.0.</footer>
+</body></html>

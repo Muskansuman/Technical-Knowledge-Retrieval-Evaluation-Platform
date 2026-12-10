@@ -1,0 +1,8 @@
+# Chunking strategies compared in the evaluation (see docs/evaluation_methodology.md).
+default: structure
+fixed:
+  size_words: 120
+  overlap_words: 30
+structure:
+  max_words: 180   # long sections are split on paragraph, then sentence boundaries
+  min_words: 25    # trailing pieces smaller than this merge into the previous chunk

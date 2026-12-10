@@ -1,0 +1,13 @@
+golden_set: golden_queries/golden_v1.jsonl   # relative to TKR_DATA_DIR
+retrieval_depth: 20        # chunks retrieved per query before section de-duplication
+report_k: 5
+timing_repeats: 3          # each query is timed this many times; the fastest run is kept
+regression:
+  baseline: artifacts/evaluation/baseline.json
+  config: hybrid             # the API default; see README section "Results"
+  chunker: structure
+  split: test
+  max_drop:                # absolute drop allowed before CI fails
+    ndcg@5: 0.02
+    recall@5: 0.02
+    mrr@10: 0.02

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>TCP Throughput Troubleshooting</title>
+<style>body{font-family:sans-serif;max-width:46rem;margin:2rem auto}</style>
+</head><body>
+<nav><a href="/">Docs home</a> | <a href="/search">Search</a></nav>
+<main>
+<h1>TCP Throughput Troubleshooting</h1>
+<h2>Bandwidth-Delay Product</h2>
+<p>A single TCP connection can only have one receive window of data in flight, so on long distance paths throughput is limited to window size divided by round trip time. A 64 KB window over a 100 ms path caps a transfer near 5 Mbit/s regardless of link speed. Enable window scaling on both hosts.</p>
+<h2>Retransmissions</h2>
+<p>Retransmissions show that segments were lost or delayed. A few percent is enough to cut throughput dramatically because TCP reduces its sending rate after every loss. Look for loss along the path before tuning hosts.</p>
+<h2>Zero Window and Resets</h2>
+<p>A receiver advertising a zero window is telling the sender it cannot accept more data, which points to a slow application rather than the network. Connections ended by RST packets are usually rejected by a firewall, a load balancer idle timeout, or a closed port.</p>
+</main>
+<footer>Sample documentation. CC0-1.0.</footer>
+</body></html>

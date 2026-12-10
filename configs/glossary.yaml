@@ -1,0 +1,75 @@
+# General networking vocabulary used by the rule-based query rewriter.
+# Written from common networking terminology (not from the golden queries).
+acronyms:
+  acl: access control list
+  ap: access point
+  abr: area border router
+  asbr: autonomous system boundary router
+  bfd: bidirectional forwarding detection
+  bgp: border gateway protocol
+  bpdu: bridge protocol data unit
+  cpu: processor
+  crc: cyclic redundancy check frame check sequence
+  dhcp: dynamic host configuration protocol
+  dns: domain name system
+  dora: discover offer request acknowledge
+  dpd: dead peer detection
+  dscp: differentiated services code point
+  eap: extensible authentication protocol
+  ebgp: external bgp
+  esp: encapsulating security payload
+  gre: generic routing encapsulation
+  ike: internet key exchange
+  lsa: link state advertisement
+  mss: maximum segment size
+  mtu: maximum transmission unit
+  nat: network address translation
+  nat-t: nat traversal
+  nic: network interface card
+  nssa: not-so-stubby area
+  oid: object identifier
+  ospf: open shortest path first
+  pfs: perfect forward secrecy
+  psu: power supply unit
+  qos: quality of service
+  radius: remote authentication
+  rssi: received signal strength
+  sa: security association
+  scp: secure copy
+  snmp: simple network management protocol
+  snr: signal to noise ratio
+  ssid: wireless network name
+  stp: spanning tree protocol
+  svi: switched virtual interface
+  tcam: hardware forwarding table
+  tftp: trivial file transfer protocol
+  ttl: time to live
+  udld: unidirectional link detection
+  vlan: virtual lan
+  voip: voice over ip
+  vpn: virtual private network
+  wlan: wireless lan
+synonyms:
+  wifi: wireless
+  wi-fi: wireless
+  reboot: restart
+  rebooting: restarting
+  firmware update: firmware upgrade
+  software upgrade: firmware upgrade
+  dropping packets: packet loss
+  dropped packets: packet loss
+  lag: latency
+  laggy: latency
+  ping time: latency
+  flapping: flap
+  goes down: down
+  disconnects: drops
+  ip address conflict: duplicate address
+  bandwidth: utilization
+identifier_patterns:
+  - pattern: '\balm[\s_]?(\d{4})\b'
+    replace: 'ALM-\1'
+  - pattern: '\berr[\s_]disabled?\b'
+    replace: 'err-disabled'
+  - pattern: '\bmac[\s_]flap\b'
+    replace: 'MAC flap MACFLAP'

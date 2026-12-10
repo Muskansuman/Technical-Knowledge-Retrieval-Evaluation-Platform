@@ -1,0 +1,33 @@
+# Retrieval configuration. Values marked (tuned on dev) were selected with
+# scripts/tune.py on the DEV split of the golden set only.
+embedding:
+  backend: lsa                    # lsa | sentence-transformers
+  lsa:
+    n_components: 96              # capped at (n_chunks - 1)
+    random_state: 13
+  sentence_transformers:
+    model_name: sentence-transformers/all-MiniLM-L6-v2
+    device: cpu
+bm25:
+  k1: 1.2
+  b: 0.75
+candidate_k: 30                   # candidates per first-stage list and after fusion
+rrf_k: 60                         # (tuned on dev) k in {5..100} gave identical dev nDCG@5; kept the standard 60
+semantic_weight: 1.0
+keyword_weight: 1.0
+rewrite_weight: 0.5               # (tuned on dev) RRF weight of rewritten variants relative to the original query
+max_query_chars: 512
+max_top_k: 50
+reranker:
+  backend: feature                # feature | cross-encoder
+  cross_encoder_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  # (tuned on dev) scripts/tune.py, see artifacts/evaluation/tuning_log.json.
+  # Hand-set starting point was: bm25 1.0, dense 1.0, coverage 1.0, heading 0.5, ident 0.5, proximity 0.25, prior 0.5
+  feature_weights:
+    bm25: 0.0
+    dense: 1.5
+    coverage: 0.0
+    heading: 1.0
+    ident: 0.5
+    proximity: 0.25
+    prior: 0.5

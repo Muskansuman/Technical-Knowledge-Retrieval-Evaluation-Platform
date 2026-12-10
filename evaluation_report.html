@@ -1,0 +1,112 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Retrieval evaluation report</title><style>
+:root{--surface:#ffffff;--text:#191919;--text2:#666666;--grid:#e6e6e6;--s1:#257de0;--s2:#f47230;--card:#f7f7f7}
+@media (prefers-color-scheme:dark){:root{--surface:#191919;--text:#efefef;--text2:#9c9c9c;--grid:#333;
+--s1:#338ced;--s2:#e76624;--card:#222}}
+body{background:var(--surface);color:var(--text);font:14px/1.5 system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem}
+h1{font-size:1.6rem;margin-bottom:.2rem} h2{font-size:1.15rem;margin-top:2.2rem}
+.sub{color:var(--text2)} table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:.6rem 0}
+th,td{padding:.35rem .5rem;border-bottom:1px solid var(--grid);text-align:right} th:first-child,td:first-child{text-align:left}
+th{color:var(--text2);font-weight:600} .tiles{display:flex;gap:1rem;flex-wrap:wrap}
+.tile{background:var(--card);border-radius:8px;padding:.8rem 1rem;flex:1 1 200px}
+.tile b{display:block;font-size:1.5rem} .tile span{color:var(--text2);font-size:.85rem}
+.legend{display:flex;gap:1rem;color:var(--text2);font-size:.85rem} .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+svg text{fill:var(--text);font-size:12px} svg .muted{fill:var(--text2)} .note{color:var(--text2);font-size:.85rem}
+svg .hit:hover+.mark,svg .mark:hover{opacity:.75}
+</style></head><body>
+<h1>Retrieval evaluation report</h1>
+<p class='sub'>Dataset golden_v1@e1027c77fc47 · 77 held-out test queries (73 dev) · run 2026-12-10T13:23:54+00:00 · embedding backend: lsa (offline LSA) · reranker: feature-based</p>
+<div class='tiles'>
+<div class='tile'><b>0.893</b><span>nDCG@5 (default: hybrid, structure chunks)</span></div>
+<div class='tile'><b>0.922</b><span>Recall@5</span></div>
+<div class='tile'><b>0.913</b><span>MRR@10</span></div>
+<div class='tile'><b>3.9 / 5.0 ms</b><span>p50 / p95 latency</span></div>
+</div>
+<h2>Test nDCG@5 by retrieval configuration and chunking strategy (axis starts at 0.6)</h2><div class='legend'><span><i class='sw' style='background:var(--s1)'></i>structure-aware chunks</span><span><i class='sw' style='background:var(--s2)'></i>fixed 120-word windows</span></div>
+<svg viewBox="0 0 900 316" width="100%" role="img" aria-label="Test nDCG@5 by configuration and chunker"><line x1="170.0" x2="170.0" y1="8" y2="288" stroke="var(--grid)"/><text class="muted" x="170.0" y="304" text-anchor="middle">0.6</text><line x1="337.5" x2="337.5" y1="8" y2="288" stroke="var(--grid)"/><text class="muted" x="337.5" y="304" text-anchor="middle">0.7</text><line x1="505.00000000000006" x2="505.00000000000006" y1="8" y2="288" stroke="var(--grid)"/><text class="muted" x="505.00000000000006" y="304" text-anchor="middle">0.8</text><line x1="672.5" x2="672.5" y1="8" y2="288" stroke="var(--grid)"/><text class="muted" x="672.5" y="304" text-anchor="middle">0.9</text><line x1="840.0" x2="840.0" y1="8" y2="288" stroke="var(--grid)"/><text class="muted" x="840.0" y="304" text-anchor="middle">1.0</text><text x="160" y="32" text-anchor="end">semantic</text><g><title>structure chunking · semantic: nDCG@5 = 0.893 (test, n=77)</title><rect class="mark" x="170" y="14" width="490.3" height="16" rx="3" fill="var(--s1)"/><text x="666.3" y="27">0.893</text></g><g><title>fixed chunking · semantic: nDCG@5 = 0.758 (test, n=77)</title><rect class="mark" x="170" y="32" width="265.2" height="16" rx="3" fill="var(--s2)"/><text x="441.2" y="45">0.758</text></g><text x="160" y="78" text-anchor="end">keyword</text><g><title>structure chunking · keyword: nDCG@5 = 0.889 (test, n=77)</title><rect class="mark" x="170" y="60" width="484.6" height="16" rx="3" fill="var(--s1)"/><text x="660.6" y="73">0.889</text></g><g><title>fixed chunking · keyword: nDCG@5 = 0.749 (test, n=77)</title><rect class="mark" x="170" y="78" width="248.9" height="16" rx="3" fill="var(--s2)"/><text x="424.9" y="91">0.749</text></g><text x="160" y="124" text-anchor="end">hybrid</text><g><title>structure chunking · hybrid: nDCG@5 = 0.893 (test, n=77)</title><rect class="mark" x="170" y="106" width="490.9" height="16" rx="3" fill="var(--s1)"/><text x="666.9" y="119">0.893</text></g><g><title>fixed chunking · hybrid: nDCG@5 = 0.762 (test, n=77)</title><rect class="mark" x="170" y="124" width="272.2" height="16" rx="3" fill="var(--s2)"/><text x="448.2" y="137">0.762</text></g><text x="160" y="170" text-anchor="end">hybrid+rewrite</text><g><title>structure chunking · hybrid+rewrite: nDCG@5 = 0.895 (test, n=77)</title><rect class="mark" x="170" y="152" width="495.0" height="16" rx="3" fill="var(--s1)"/><text x="671.0" y="165">0.895</text></g><g><title>fixed chunking · hybrid+rewrite: nDCG@5 = 0.767 (test, n=77)</title><rect class="mark" x="170" y="170" width="279.1" height="16" rx="3" fill="var(--s2)"/><text x="455.1" y="183">0.767</text></g><text x="160" y="216" text-anchor="end">hybrid+rerank</text><g><title>structure chunking · hybrid+rerank: nDCG@5 = 0.884 (test, n=77)</title><rect class="mark" x="170" y="198" width="475.5" height="16" rx="3" fill="var(--s1)"/><text x="651.5" y="211">0.884</text></g><g><title>fixed chunking · hybrid+rerank: nDCG@5 = 0.758 (test, n=77)</title><rect class="mark" x="170" y="216" width="264.0" height="16" rx="3" fill="var(--s2)"/><text x="440.0" y="229">0.758</text></g><text x="160" y="262" text-anchor="end">hybrid+rewrite+rerank</text><g><title>structure chunking · hybrid+rewrite+rerank: nDCG@5 = 0.890 (test, n=77)</title><rect class="mark" x="170" y="244" width="485.8" height="16" rx="3" fill="var(--s1)"/><text x="661.8" y="257">0.890</text></g><g><title>fixed chunking · hybrid+rewrite+rerank: nDCG@5 = 0.758 (test, n=77)</title><rect class="mark" x="170" y="262" width="264.0" height="16" rx="3" fill="var(--s2)"/><text x="440.0" y="275">0.758</text></g></svg>
+<p class='note'>Synthetic 26-document corpus and author-written queries; absolute values are optimistic. Compare configurations, not absolute scores.</p>
+<h2>Paired difference in test nDCG@5 vs plain hybrid (95% bootstrap CI)</h2>
+<svg viewBox="0 0 900 248" width="100%" role="img" aria-label="Paired nDCG@5 differences with 95% CI"><line x1="250.0" x2="250.0" y1="6" y2="218" stroke="var(--grid)" stroke-width="1"/><text class="muted" x="250.0" y="234" text-anchor="middle">-0.05</text><line x1="350.0" x2="350.0" y1="6" y2="218" stroke="var(--grid)" stroke-width="2"/><text class="muted" x="350.0" y="234" text-anchor="middle">+0.00</text><line x1="450.0" x2="450.0" y1="6" y2="218" stroke="var(--grid)" stroke-width="1"/><text class="muted" x="450.0" y="234" text-anchor="middle">+0.05</text><line x1="550.0" x2="550.0" y1="6" y2="218" stroke="var(--grid)" stroke-width="1"/><text class="muted" x="550.0" y="234" text-anchor="middle">+0.10</text><line x1="650.0" x2="650.0" y1="6" y2="218" stroke="var(--grid)" stroke-width="1"/><text class="muted" x="650.0" y="234" text-anchor="middle">+0.15</text><line x1="750.0" x2="750.0" y1="6" y2="218" stroke="var(--grid)" stroke-width="1"/><text class="muted" x="750.0" y="234" text-anchor="middle">+0.20</text><line x1="850.0" x2="850.0" y1="6" y2="218" stroke="var(--grid)" stroke-width="1"/><text class="muted" x="850.0" y="234" text-anchor="middle">+0.25</text><text x="220" y="24" text-anchor="end">semantic</text><g><title>semantic: mean Δ -0.0004, 95% CI [-0.0211, +0.0226], wins/losses/ties 5/5/67</title><rect x="307.8" y="10" width="87.39999999999998" height="20" fill="transparent"/><line x1="307.8" x2="395.2" y1="20" y2="20" stroke="var(--s1)" stroke-width="2"/><circle cx="349.2" cy="20" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><text x="403.2" y="24" class="muted">-0.000</text></g><text x="220" y="58" text-anchor="end">keyword</text><g><title>keyword: mean Δ -0.0038, 95% CI [-0.0242, +0.0149], wins/losses/ties 6/8/63</title><rect x="301.6" y="44" width="78.19999999999993" height="20" fill="transparent"/><line x1="301.6" x2="379.8" y1="54" y2="54" stroke="var(--s1)" stroke-width="2"/><circle cx="342.4" cy="54" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><text x="387.8" y="58" class="muted">-0.004</text></g><text x="220" y="92" text-anchor="end">hybrid+rewrite</text><g><title>hybrid+rewrite: mean Δ +0.0024, 95% CI [-0.0007, +0.0079], wins/losses/ties 1/1/75</title><rect x="348.6" y="78" width="17.19999999999999" height="20" fill="transparent"/><line x1="348.6" x2="365.8" y1="88" y2="88" stroke="var(--s1)" stroke-width="2"/><circle cx="354.8" cy="88" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><text x="373.8" y="92" class="muted">+0.002</text></g><text x="220" y="126" text-anchor="end">hybrid+rerank</text><g><title>hybrid+rerank: mean Δ -0.0092, 95% CI [-0.0349, +0.0171], wins/losses/ties 2/8/67</title><rect x="280.2" y="112" width="104.0" height="20" fill="transparent"/><line x1="280.2" x2="384.2" y1="122" y2="122" stroke="var(--s1)" stroke-width="2"/><circle cx="331.6" cy="122" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><text x="392.2" y="126" class="muted">-0.009</text></g><text x="220" y="160" text-anchor="end">hybrid+rewrite+rerank</text><g><title>hybrid+rewrite+rerank: mean Δ -0.0031, 95% CI [-0.0286, +0.0233], wins/losses/ties 3/7/67</title><rect x="292.8" y="146" width="103.80000000000001" height="20" fill="transparent"/><line x1="292.8" x2="396.6" y1="156" y2="156" stroke="var(--s1)" stroke-width="2"/><circle cx="343.8" cy="156" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><text x="404.6" y="160" class="muted">-0.003</text></g><text x="220" y="194" text-anchor="end">structure vs fixed (hybrid)</text><g><title>structure vs fixed (hybrid): mean Δ +0.1306, 95% CI [+0.0907, +0.1716], wins/losses/ties 43/4/30</title><rect x="531.4" y="180" width="161.80000000000007" height="20" fill="transparent"/><line x1="531.4" x2="693.2" y1="190" y2="190" stroke="var(--s1)" stroke-width="2"/><circle cx="611.2" cy="190" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><text x="701.2" y="194" class="muted">+0.131 (significant)</text></g></svg>
+<p class='note'>Only the chunking comparison excludes zero. Differences between retrieval methods on structure chunks are within noise for 77 queries.</p>
+<h2>All metrics, test split - structure chunking</h2><table><tr><th>Configuration</th><th>precision@5</th><th>recall@5</th><th>recall@10</th><th>mrr@10</th><th>ndcg@5</th><th>ndcg@10</th><th>p50 ms</th><th>p95 ms</th></tr>
+<tr><td>semantic</td><td>0.270</td><td>0.924</td><td>0.948</td><td>0.911</td><td>0.893</td><td>0.900</td><td>3.85</td><td>4.92</td></tr>
+<tr><td>keyword</td><td>0.262</td><td>0.898</td><td>0.948</td><td>0.907</td><td>0.889</td><td>0.903</td><td>1.00</td><td>1.22</td></tr>
+<tr><td>hybrid</td><td>0.270</td><td>0.922</td><td>0.955</td><td>0.913</td><td>0.893</td><td>0.902</td><td>3.92</td><td>4.99</td></tr>
+<tr><td>hybrid+rewrite</td><td>0.270</td><td>0.922</td><td>0.955</td><td>0.913</td><td>0.895</td><td>0.904</td><td>4.09</td><td>9.18</td></tr>
+<tr><td>hybrid+rerank</td><td>0.268</td><td>0.918</td><td>0.950</td><td>0.897</td><td>0.884</td><td>0.895</td><td>6.11</td><td>7.25</td></tr>
+<tr><td>hybrid+rewrite+rerank</td><td>0.268</td><td>0.918</td><td>0.950</td><td>0.904</td><td>0.890</td><td>0.901</td><td>6.68</td><td>10.96</td></tr>
+</table>
+<h2>All metrics, test split - fixed chunking</h2><table><tr><th>Configuration</th><th>precision@5</th><th>recall@5</th><th>recall@10</th><th>mrr@10</th><th>ndcg@5</th><th>ndcg@10</th><th>p50 ms</th><th>p95 ms</th></tr>
+<tr><td>semantic</td><td>0.249</td><td>0.866</td><td>0.957</td><td>0.761</td><td>0.758</td><td>0.787</td><td>3.45</td><td>4.00</td></tr>
+<tr><td>keyword</td><td>0.249</td><td>0.862</td><td>0.937</td><td>0.751</td><td>0.749</td><td>0.768</td><td>0.57</td><td>0.71</td></tr>
+<tr><td>hybrid</td><td>0.249</td><td>0.864</td><td>0.950</td><td>0.765</td><td>0.762</td><td>0.785</td><td>3.76</td><td>4.62</td></tr>
+<tr><td>hybrid+rewrite</td><td>0.252</td><td>0.870</td><td>0.950</td><td>0.765</td><td>0.767</td><td>0.786</td><td>4.12</td><td>8.04</td></tr>
+<tr><td>hybrid+rerank</td><td>0.249</td><td>0.864</td><td>0.942</td><td>0.761</td><td>0.758</td><td>0.784</td><td>7.21</td><td>8.61</td></tr>
+<tr><td>hybrid+rewrite+rerank</td><td>0.249</td><td>0.864</td><td>0.942</td><td>0.761</td><td>0.758</td><td>0.784</td><td>7.53</td><td>11.89</td></tr>
+</table>
+<h2>Dev vs test nDCG@5 (overfitting check, structure chunks)</h2><table><tr><th>Configuration</th><th>dev</th><th>test</th><th>test − dev</th></tr>
+<tr><td>semantic</td><td>0.894</td><td>0.893</td><td>-0.001</td></tr>
+<tr><td>keyword</td><td>0.892</td><td>0.889</td><td>-0.003</td></tr>
+<tr><td>hybrid</td><td>0.896</td><td>0.893</td><td>-0.003</td></tr>
+<tr><td>hybrid+rewrite</td><td>0.896</td><td>0.895</td><td>-0.001</td></tr>
+<tr><td>hybrid+rerank</td><td>0.907</td><td>0.884</td><td>-0.023</td></tr>
+<tr><td>hybrid+rewrite+rerank</td><td>0.907</td><td>0.890</td><td>-0.017</td></tr>
+</table>
+<h2>Slices (test, default configuration)</h2><table><tr><th>Slice</th><th>n</th><th>Recall@5</th><th>MRR@10</th><th>nDCG@5</th></tr>
+<tr><td>query_form = identifier</td><td>12</td><td>0.944</td><td>1.000</td><td>0.976</td></tr>
+<tr><td>query_form = natural_language</td><td>65</td><td>0.918</td><td>0.897</td><td>0.878</td></tr>
+<tr><td>difficulty = easy</td><td>18</td><td>0.963</td><td>1.000</td><td>0.984</td></tr>
+<tr><td>difficulty = hard</td><td>21</td><td>0.841</td><td>0.882</td><td>0.843</td></tr>
+<tr><td>difficulty = medium</td><td>38</td><td>0.947</td><td>0.888</td><td>0.878</td></tr>
+<tr><td>category = alarm</td><td>8</td><td>0.833</td><td>0.917</td><td>0.885</td></tr>
+<tr><td>category = concept</td><td>13</td><td>1.000</td><td>0.962</td><td>0.972</td></tr>
+<tr><td>category = configuration</td><td>8</td><td>1.000</td><td>0.812</td><td>0.858</td></tr>
+<tr><td>category = error_message</td><td>10</td><td>0.900</td><td>0.925</td><td>0.894</td></tr>
+<tr><td>category = procedure</td><td>7</td><td>0.929</td><td>0.857</td><td>0.803</td></tr>
+<tr><td>category = troubleshooting</td><td>31</td><td>0.898</td><td>0.926</td><td>0.891</td></tr>
+<tr><td>has_acronym = False</td><td>52</td><td>0.904</td><td>0.880</td><td>0.868</td></tr>
+<tr><td>has_acronym = True</td><td>25</td><td>0.960</td><td>0.980</td><td>0.946</td></tr>
+<tr><td>doc_family = general</td><td>12</td><td>1.000</td><td>0.938</td><td>0.929</td></tr>
+<tr><td>doc_family = r500</td><td>32</td><td>0.906</td><td>0.936</td><td>0.913</td></tr>
+<tr><td>doc_family = s300</td><td>19</td><td>0.895</td><td>0.908</td><td>0.859</td></tr>
+<tr><td>doc_family = w20</td><td>14</td><td>0.929</td><td>0.845</td><td>0.864</td></tr>
+</table>
+<h2>Per-stage latency, p50 (ms)</h2><table><tr><th>Configuration</th><th>embedding</th><th>vector_search</th><th>keyword_search</th><th>fusion</th><th>visibility_filter</th><th>rerank</th></tr>
+<tr><td>semantic</td><td>1.36</td><td>1.79</td><td>–</td><td>0.01</td><td>0.65</td><td>–</td></tr>
+<tr><td>keyword</td><td>–</td><td>–</td><td>0.24</td><td>0.00</td><td>0.62</td><td>–</td></tr>
+<tr><td>hybrid</td><td>1.26</td><td>1.67</td><td>0.24</td><td>0.03</td><td>0.60</td><td>–</td></tr>
+<tr><td>hybrid+rewrite</td><td>1.29</td><td>1.71</td><td>0.26</td><td>0.04</td><td>0.61</td><td>–</td></tr>
+<tr><td>hybrid+rerank</td><td>1.27</td><td>1.66</td><td>0.23</td><td>0.03</td><td>0.60</td><td>2.12</td></tr>
+<tr><td>hybrid+rewrite+rerank</td><td>1.34</td><td>1.81</td><td>0.27</td><td>0.04</td><td>0.63</td><td>2.54</td></tr>
+</table>
+<h2>Test queries not fully solved by the default (18)</h2><table><tr><th>Query</th><th>Difficulty</th><th>MRR@10</th><th>Recall@5</th><th>Ranked first</th></tr>
+<tr><td>users complain the network is slow only in the afternoon</td><td>hard</td><td>0.20</td><td>0.33</td><td>tcp-performance-troubleshooting#zero-window-and-resets</td></tr>
+<tr><td>not enough flash space to install the new image</td><td>medium</td><td>0.25</td><td>0.33</td><td>s300-firmware-upgrade#installing-the-image</td></tr>
+<tr><td>set up link aggregation between two switches</td><td>medium</td><td>0.25</td><td>1.00</td><td>s300-spanning-tree#diagnosing-loops-and-broadcast-storms</td></tr>
+<tr><td>how many time servers should I configure</td><td>medium</td><td>0.25</td><td>1.00</td><td>r500-nat-configuration#source-nat-and-pat</td></tr>
+<tr><td>access point running with only one radio</td><td>hard</td><td>0.33</td><td>0.50</td><td>w20-firmware-upgrade#firmware-version-compatibility</td></tr>
+<tr><td>how long is the outage during an upgrade</td><td>medium</td><td>0.50</td><td>0.50</td><td>s300-firmware-upgrade#upgrade-errors</td></tr>
+<tr><td>routes keep getting withdrawn and re-advertised</td><td>hard</td><td>0.50</td><td>0.50</td><td>r500-bgp-configuration#graceful-restart</td></tr>
+<tr><td>how do I upgrade the switch software</td><td>medium</td><td>0.50</td><td>1.00</td><td>s300-firmware-upgrade#upgrade-errors</td></tr>
+<tr><td>5 GHz clients briefly disconnected and the AP changed channel by itself</td><td>hard</td><td>0.50</td><td>1.00</td><td>w20-rf-planning#2-4-ghz-versus-5-ghz</td></tr>
+<tr><td>users log in with certificates but get rejected by the server</td><td>medium</td><td>0.50</td><td>1.00</td><td>ntp-time-synchronization#why-accurate-time-matters</td></tr>
+<tr><td>which wifi band should laptops use</td><td>medium</td><td>0.50</td><td>1.00</td><td>w20-wireless-troubleshooting#client-cannot-associate</td></tr>
+<tr><td>whole site unreachable, every link at full utilization and switch CPU very high</td><td>hard</td><td>1.00</td><td>0.33</td><td>s300-spanning-tree#diagnosing-loops-and-broadcast-storms</td></tr>
+<tr><td>interface lost carrier alarm</td><td>medium</td><td>1.00</td><td>0.50</td><td>r500-alarm-reference#alm-1001-link-down</td></tr>
+<tr><td>someone plugged a switch into an access port and the port shut down</td><td>hard</td><td>1.00</td><td>0.50</td><td>s300-spanning-tree#bpdu-guard-and-root-guard</td></tr>
+<tr><td>access point keeps rebooting after a firmware update, light blinking amber</td><td>hard</td><td>1.00</td><td>0.50</td><td>w20-firmware-upgrade#access-point-stuck-in-a-boot-loop</td></tr>
+<tr><td>ALM-2003</td><td>easy</td><td>1.00</td><td>0.67</td><td>r500-alarm-reference#alm-2003-bgp-session-flap</td></tr>
+<tr><td>What can cause intermittent packet loss?</td><td>medium</td><td>1.00</td><td>0.67</td><td>r500-packet-loss-troubleshooting#overview</td></tr>
+<tr><td>%SPANTREE-2-BLOCK_BPDUGUARD</td><td>easy</td><td>1.00</td><td>0.67</td><td>s300-spanning-tree#bpdu-guard-and-root-guard</td></tr>
+</table>
+<h2>Index lifecycle demo</h2><table><tr><th>Step</th><th>Outcome</th><th>Served keepalive</th><th>Generation</th><th>Active chunks</th><th>Healthy</th></tr>
+<tr><td>1. initial ingest</td><td>added</td><td>30</td><td>1</td><td>112</td><td>True</td></tr>
+<tr><td>2a. source edited (keepalive 30 -&gt; 20)</td><td></td><td></td><td></td><td>112</td><td>True</td></tr>
+<tr><td>2b. incremental ingest</td><td>updated</td><td>20</td><td>2</td><td>112</td><td>True</td></tr>
+<tr><td>3. duplicate event</td><td>unchanged</td><td>20</td><td>2</td><td>112</td><td>True</td></tr>
+<tr><td>4. older event arrives after newer one</td><td>skipped_stale_event</td><td>20</td><td>2</td><td>112</td><td>True</td></tr>
+<tr><td>5a. update with injected failure</td><td>failed</td><td>20</td><td>2</td><td>112</td><td>True</td></tr>
+<tr><td>5b. retry</td><td>updated</td><td>25</td><td>3</td><td>112</td><td>True</td></tr>
+<tr><td>6. authorized deletion</td><td>deleted</td><td></td><td></td><td>107</td><td>True</td></tr>
+<tr><td>7. source withdrawn from manifest</td><td></td><td></td><td></td><td>107</td><td>True</td></tr>
+</table>
+<p class='note'>Environment: Python 3.13.18, Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39. Latency is in-process (no HTTP), best of 3 runs per query, 2 vCPU cloud container.</p></body></html>

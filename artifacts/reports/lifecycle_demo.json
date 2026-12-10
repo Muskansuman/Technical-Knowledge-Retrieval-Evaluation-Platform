@@ -1,0 +1,183 @@
+[
+ {
+  "step": "1. initial ingest",
+  "outcome": {
+   "r500-bgp-configuration": "added"
+  },
+  "served": {
+   "chunk_id": "r500-bgp-configuration:bgp-timers:chunk-000",
+   "generation": 1,
+   "keepalive_seconds": 30
+  },
+  "index": {
+   "active_documents": 26,
+   "active_chunks": 112,
+   "vector_count": 112,
+   "orphan_vectors": 0,
+   "staged_or_retired_rows": 0,
+   "healthy": true
+  }
+ },
+ {
+  "step": "2a. source edited (keepalive 30 -> 20)",
+  "freshness": [
+   "r500-bgp-configuration"
+  ],
+  "index": {
+   "active_documents": 26,
+   "active_chunks": 112,
+   "vector_count": 112,
+   "orphan_vectors": 0,
+   "staged_or_retired_rows": 0,
+   "healthy": true
+  }
+ },
+ {
+  "step": "2b. incremental ingest",
+  "outcome": {
+   "r500-bgp-configuration": "updated"
+  },
+  "served": {
+   "chunk_id": "r500-bgp-configuration:bgp-timers:chunk-000",
+   "generation": 2,
+   "keepalive_seconds": 20
+  },
+  "index": {
+   "active_documents": 26,
+   "active_chunks": 112,
+   "vector_count": 112,
+   "orphan_vectors": 0,
+   "staged_or_retired_rows": 0,
+   "healthy": true
+  }
+ },
+ {
+  "step": "3. duplicate event",
+  "outcome": {
+   "r500-bgp-configuration": "unchanged"
+  },
+  "served": {
+   "chunk_id": "r500-bgp-configuration:bgp-timers:chunk-000",
+   "generation": 2,
+   "keepalive_seconds": 20
+  },
+  "index": {
+   "active_documents": 26,
+   "active_chunks": 112,
+   "vector_count": 112,
+   "orphan_vectors": 0,
+   "staged_or_retired_rows": 0,
+   "healthy": true
+  }
+ },
+ {
+  "step": "4. older event arrives after newer one",
+  "outcome": {
+   "r500-bgp-configuration": "skipped_stale_event"
+  },
+  "served": {
+   "chunk_id": "r500-bgp-configuration:bgp-timers:chunk-000",
+   "generation": 2,
+   "keepalive_seconds": 20
+  },
+  "index": {
+   "active_documents": 26,
+   "active_chunks": 112,
+   "vector_count": 112,
+   "orphan_vectors": 0,
+   "staged_or_retired_rows": 0,
+   "healthy": true
+  }
+ },
+ {
+  "step": "5a. update with injected failure",
+  "outcome": {
+   "r500-bgp-configuration": "failed"
+  },
+  "error": "simulated embedding/vector-store failure at after_vector_write",
+  "served": {
+   "chunk_id": "r500-bgp-configuration:bgp-timers:chunk-000",
+   "generation": 2,
+   "keepalive_seconds": 20
+  },
+  "index": {
+   "active_documents": 26,
+   "active_chunks": 112,
+   "vector_count": 112,
+   "orphan_vectors": 0,
+   "staged_or_retired_rows": 0,
+   "healthy": true
+  }
+ },
+ {
+  "step": "5b. retry",
+  "outcome": {
+   "r500-bgp-configuration": "updated"
+  },
+  "served": {
+   "chunk_id": "r500-bgp-configuration:bgp-timers:chunk-000",
+   "generation": 3,
+   "keepalive_seconds": 25
+  },
+  "index": {
+   "active_documents": 26,
+   "active_chunks": 112,
+   "vector_count": 112,
+   "orphan_vectors": 0,
+   "staged_or_retired_rows": 0,
+   "healthy": true
+  }
+ },
+ {
+  "step": "6. authorized deletion",
+  "deletion": {
+   "document_id": "r500-bgp-configuration",
+   "outcome": "deleted",
+   "chunks_removed": 5,
+   "absent": true,
+   "remaining": {
+    "metadata": 0,
+    "keyword": 0,
+    "vector": 0
+   }
+  },
+  "retrievable_after_delete": false,
+  "tombstone": {
+   "title": null,
+   "content_hash": null,
+   "status": "deleted",
+   "deleted_at": "2026-12-10T13:22:50+00:00"
+  },
+  "index": {
+   "active_documents": 25,
+   "active_chunks": 107,
+   "vector_count": 107,
+   "orphan_vectors": 0,
+   "staged_or_retired_rows": 0,
+   "healthy": true
+  }
+ },
+ {
+  "step": "7. source withdrawn from manifest",
+  "freshness": {
+   "stale": [],
+   "missing": [
+    "r500-bgp-configuration"
+   ],
+   "removed_from_source": [
+    "snmp-monitoring-guide"
+   ],
+   "fresh": false,
+   "last_indexed_at": "2026-12-10T13:22:50+00:00",
+   "index_age_seconds": 0.4
+  },
+  "index": {
+   "active_documents": 25,
+   "active_chunks": 107,
+   "vector_count": 107,
+   "orphan_vectors": 0,
+   "staged_or_retired_rows": 0,
+   "healthy": true
+  }
+ }
+]

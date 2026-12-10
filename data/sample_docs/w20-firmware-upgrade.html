@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>AirLink W20 Access Point Firmware Management</title>
+<style>body{font-family:sans-serif;max-width:46rem;margin:2rem auto}</style>
+</head><body>
+<nav><a href="/">Docs home</a> | <a href="/search">Search</a></nav>
+<main>
+<h1>AirLink W20 Access Point Firmware Management</h1>
+<h2>Controller-Managed Upgrades</h2>
+<p>W20 access points download firmware from their controller automatically when the controller is upgraded. Use staged rollout groups so that only a portion of the access points in a building reboot at once and clients can roam to neighbours that are still running.</p>
+<h2>Access Point Stuck in a Boot Loop</h2>
+<p>An access point that keeps restarting after an upgrade, with its LED cycling amber and green, usually has a corrupted image or insufficient power. Move it to a port with 802.3at power, then hold the reset button for 20 seconds to boot the recovery image and fetch firmware again.</p>
+<h2>Firmware Version Compatibility</h2>
+<p>An access point running firmware older than the controller supports cannot join it and appears as &#x27;image mismatch&#x27; in the controller inventory. The controller pushes a compatible image if &#x27;ap.auto_upgrade&#x27; is enabled; otherwise upgrade the AP manually over TFTP.</p>
+</main>
+<footer>Sample documentation. CC0-1.0.</footer>
+</body></html>
