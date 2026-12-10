@@ -1,0 +1,134 @@
+"""Index lifecycle demonstration with recorded evidence.
+
+Runs on a temporary copy of the corpus and index, and writes
+artifacts/reports/lifecycle_demo.json and lifecycle_demo.md:
+  1. initial ingest
+  2. document update (content change) -> new generation, old text gone
+  3. duplicate event -> unchanged
+  4. out-of-order (older) event -> skipped
+  5. injected failure mid-update -> previous version still served, retry succeeds
+  6. authorized deletion -> verified absent from metadata, vector and keyword stores
+  7. freshness check after removing the source from the manifest
+"""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from retrieval_platform.bootstrap import build_platform  # noqa: E402
+from retrieval_platform.indexing.index_manager import InjectedFault  # noqa: E402
+from retrieval_platform.observability.health import freshness  # noqa: E402
+
+DOC = "r500-bgp-configuration"
+Q = "default BGP keepalive interval"
+
+
+class Faults:
+    def __init__(self):
+        self.armed = None
+
+    def __call__(self, stage):
+        if stage == self.armed:
+            self.armed = None
+            raise InjectedFault(f"simulated embedding/vector-store failure at {stage}")
+
+
+def main() -> None:
+    work = Path(tempfile.mkdtemp(prefix="tkr-lifecycle-"))
+    corpus = work / "sample_docs"
+    shutil.copytree(ROOT / "data" / "sample_docs", corpus)
+    faults = Faults()
+    p = build_platform(chunker="structure", index_dir=work / "index", source_dir=corpus, fault_hook=faults)
+    steps = []
+
+    def keepalive():
+        out = p.service.retrieve(Q, top_k=1, filters={"document_id": DOC}, use_reranking=True)
+        r = out["results"][0]
+        m = re.search(r"keepalive interval is (\d+) seconds", r["text"])
+        return {"chunk_id": r["chunk_id"], "generation": r["index_generation"],
+                "keepalive_seconds": int(m.group(1)) if m else None}
+
+    def edit(seconds, updated_at):
+        f = corpus / f"{DOC}.md"
+        f.write_text(re.sub(r"keepalive interval is \d+ seconds", f"keepalive interval is {seconds} seconds",
+                            f.read_text()))
+        m = json.loads((corpus / "manifest.json").read_text())
+        for e in m:
+            if e["document_id"] == DOC:
+                e["updated_at"] = updated_at
+        (corpus / "manifest.json").write_text(json.dumps(m, indent=2))
+
+    def record(name, rep=None, **extra):
+        h = p.index.health()
+        steps.append({"step": name, **({"outcome": {r["document_id"]: r["outcome"] for r in rep.results
+                                                     if r["document_id"] == DOC} or rep.summary()["counts"]}
+                                        if rep else {}),
+                      **extra, "index": {k: h[k] for k in ("active_documents", "active_chunks", "vector_count",
+                                                            "orphan_vectors", "staged_or_retired_rows", "healthy")}})
+
+    rep = p.pipeline.run(full_rebuild=True)
+    record("1. initial ingest", rep, served=keepalive())
+
+    edit(20, "2026-08-01")
+    record("2a. source edited (keepalive 30 -> 20)", freshness=freshness(p.index, p.connector)["stale"])
+    rep = p.pipeline.run()
+    record("2b. incremental ingest", rep, served=keepalive())
+
+    rep = p.pipeline.run(document_ids=[DOC])
+    record("3. duplicate event", rep, served=keepalive())
+
+    edit(45, "2026-01-01")
+    rep = p.pipeline.run(document_ids=[DOC])
+    record("4. older event arrives after newer one", rep, served=keepalive())
+
+    edit(25, "2026-09-01")
+    faults.armed = "after_vector_write"
+    rep = p.pipeline.run(document_ids=[DOC])
+    record("5a. update with injected failure", rep, error=rep.results[0].get("error"), served=keepalive())
+    rep = p.pipeline.run(document_ids=[DOC])
+    record("5b. retry", rep, served=keepalive())
+
+    out = p.index.delete_document(DOC)
+    res = p.service.retrieve("bgp.neighbor remote_as update_source ebgp_multihop", top_k=20)
+    record("6. authorized deletion", deletion=out,
+           retrievable_after_delete=any(r["document_id"] == DOC for r in res["results"]),
+           tombstone={k: v for k, v in p.index.store.get_document(DOC).items()
+                      if k in ("status", "deleted_at", "content_hash", "title")})
+
+    m = [e for e in json.loads((corpus / "manifest.json").read_text()) if e["document_id"] != "snmp-monitoring-guide"]
+    (corpus / "manifest.json").write_text(json.dumps(m, indent=2))
+    record("7. source withdrawn from manifest", freshness=freshness(p.index, p.connector))
+
+    shutil.rmtree(work, ignore_errors=True)
+    out_dir = ROOT / "artifacts" / "reports"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "lifecycle_demo.json").write_text(json.dumps(steps, indent=1, default=str))
+    lines = ["# Index lifecycle demo (recorded output)", "",
+             "Generated by `python scripts/lifecycle_demo.py` on a temporary copy of the corpus.", "",
+             "| Step | Outcome | Served keepalive (s) | Generation | Chunks | Orphans | Healthy |",
+             "|---|---|---|---|---|---|---|"]
+    for s in steps:
+        served = s.get("served") or {}
+        outcome = s.get("outcome") or (s.get("deletion", {}).get("outcome")) or ""
+        if "freshness" in s:
+            f = s["freshness"]
+            outcome = f"stale={f}" if isinstance(f, list) else f"removed_from_source={f['removed_from_source']}"
+        lines.append(f"| {s['step']} | {outcome} | {served.get('keepalive_seconds', '')} | "
+                     f"{served.get('generation', '')} | {s['index']['active_chunks']} | {s['index']['orphan_vectors']} "
+                     f"| {s['index']['healthy']} |")
+    d = next(s for s in steps if s["step"].startswith("6."))
+    lines += ["", f"Deletion verification: {json.dumps(d['deletion']['remaining'])}; "
+              f"retrievable after delete: {d['retrievable_after_delete']}; tombstone: {json.dumps(d['tombstone'])}"]
+    (out_dir / "lifecycle_demo.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

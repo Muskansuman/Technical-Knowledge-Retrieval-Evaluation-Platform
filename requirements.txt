@@ -1,0 +1,16 @@
+# Exact versions used to produce the published results (Python 3.13, Linux x86_64).
+# Optional: sentence-transformers (pip install .[models]) for the pretrained encoder / cross-encoder backends.
+fastapi==0.166.0
+uvicorn==0.54.0
+pydantic==2.14.4
+pymupdf==2.2
+beautifulsoup4==4.15.0
+rank-bm25==0.2.2
+chromadb==1.5.9
+scikit-learn==1.9.1
+numpy==2.5.3
+scipy==1.18.1
+joblib==1.6.0
+PyYAML==6.0.3
+httpx==0.29.0
+pytest==9.1.1
